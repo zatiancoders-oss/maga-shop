@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Ethereal Silk Evening Gown",
+    "price": 18500,
+    "category": "Dresses",
+    "description": "Exude grace and elegance with our Ethereal Silk Evening Gown. Crafted from the finest silk for a fluid, sophisticated silhouette.",
+    "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    "rating": 4.9,
+    "countInStock": 8,
+    "sizes": ["S", "M", "L"],
+    "colors": ["Pink", "Rose Gold"]
+  },
+  {
+    "id": 2,
+    "name": "Chic Parisian Blazer",
+    "price": 8900,
+    "category": "Outerwear",
+    "description": "Tailored to perfection, this blazer combines classic design with a modern edge. Perfect for the professional woman on the move.",
+    "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    "rating": 4.8,
+    "countInStock": 12,
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": ["Black", "Cream"]
+  },
+  {
+    "id": 3,
+    "name": "Signature Leather Handbag",
+    "price": 12500,
+    "category": "Accessories",
+    "description": "A timeless accessory for every wardrobe. Handcrafted from premium leather with elegant gold hardware.",
+    "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    "rating": 4.9,
+    "countInStock": 5,
+    "sizes": ["One Size"],
+    "colors": ["Black", "Gold", "Tan"]
+  },
+  {
+    "id": 4,
+    "name": "Summer Breeze Floral Midi",
+    "price": 4500,
+    "category": "Dresses",
+    "description": "Lightweight and vibrant, this floral midi dress is your perfect companion for sunny afternoons and garden parties.",
+    "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    "rating": 4.7,
+    "countInStock": 20,
+    "sizes": ["XS", "S", "M"],
+    "colors": ["Floral", "Blue", "White"]
+  },
+  {
+    "id": 5,
+    "name": "Pearl Embellished Cashmere",
+    "price": 9800,
+    "category": "Knitwear",
+    "description": "Luxury meets comfort. This pearl-embellished cashmere sweater adds a touch of sophistication to your winter ensemble.",
+    "image": "https://images.unsplash.com/photo-1556905503-95629a17fd32?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    "rating": 4.8,
+    "countInStock": 10,
+    "sizes": ["M", "L"],
+    "colors": ["Cream", "Grey"]
+  }
+]
