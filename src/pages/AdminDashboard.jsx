@@ -19,6 +19,7 @@ const AdminDashboard = () => {
     sizes: '',
     colors: '' 
   });
+  const [dragActive, setDragActive] = useState(false);
 
   useEffect(() => {
     fetchData();
@@ -67,6 +68,33 @@ const AdminDashboard = () => {
     } catch (err) {
       alert('Failed to add product');
     }
+  };
+
+  const handleDrag = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === "dragenter" || e.type === "dragover") {
+      setDragActive(true);
+    } else if (e.type === "dragleave") {
+      setDragActive(false);
+    }
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleFile(e.dataTransfer.files[0]);
+    }
+  };
+
+  const handleFile = (file) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setNewProduct({ ...newProduct, image: reader.result });
+    };
+    reader.readAsDataURL(file);
   };
 
   const stats = [
@@ -207,14 +235,42 @@ const AdminDashboard = () => {
                 <input type="text" placeholder="e.g. Electronics" value={newProduct.category} onChange={e => setNewProduct({...newProduct, category: e.target.value})} required />
               </div>
               <div className="form-group-admin">
-                <label>Image URL</label>
-                <input type="text" placeholder="e.g. /images/smartphone.png" value={newProduct.image} onChange={e => setNewProduct({...newProduct, image: e.target.value})} required />
-                {newProduct.image && (
-                  <div className="image-preview-mini">
-                    <img src={newProduct.image} alt="Preview" onError={(e) => e.target.src='https://via.placeholder.com/150'} />
-                    <span>Image Preview</span>
-                  </div>
-                )}
+                <label>Product Image</label>
+                <div 
+                  className={`drag-drop-zone ${dragActive ? 'active' : ''} ${newProduct.image ? 'has-image' : ''}`}
+                  onDragEnter={handleDrag}
+                  onDragLeave={handleDrag}
+                  onDragOver={handleDrag}
+                  onDrop={handleDrop}
+                  onClick={() => document.getElementById('file-upload').click()}
+                >
+                  {newProduct.image ? (
+                    <div className="preview-container">
+                      <img src={newProduct.image} alt="Preview" />
+                      <div className="change-overlay">Click or Drag to Change</div>
+                    </div>
+                  ) : (
+                    <div className="upload-placeholder">
+                      <Plus size={32} />
+                      <p>Drag & Drop Image or Click to Upload</p>
+                      <span>Supports: JPG, PNG, WEBP</span>
+                    </div>
+                  )}
+                  <input 
+                    id="file-upload"
+                    type="file" 
+                    className="hidden-input" 
+                    onChange={(e) => handleFile(e.target.files[0])}
+                    accept="image/*"
+                  />
+                </div>
+                <div className="or-divider">OR</div>
+                <input 
+                  type="text" 
+                  placeholder="Paste Image URL instead..." 
+                  value={newProduct.image && !newProduct.image.startsWith('data:') ? newProduct.image : ''} 
+                  onChange={e => setNewProduct({...newProduct, image: e.target.value})} 
+                />
               </div>
               <div className="form-group-admin">
                 <label>Description</label>

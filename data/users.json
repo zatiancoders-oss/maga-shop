@@ -1,9 +1,9 @@
 [
   {
     "id": 1,
-    "name": "Admin User",
-    "email": "admin@example.com",
-    "password": "admin123",
+    "name": "Maga Admin",
+    "email": "admin@maga.com",
+    "password": "admin12345",
     "isAdmin": true
   },
   {

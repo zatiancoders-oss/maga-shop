@@ -62,7 +62,7 @@ const LoginPage = () => {
         <div className="login-footer">
           <p>Don't have an account? <Link to="/register">Register</Link></p>
           <div className="demo-credentials">
-            <p><strong>Demo Admin:</strong> admin@example.com / admin123</p>
+            <p><strong>Demo Admin:</strong> admin@maga.com / admin12345</p>
             <p><strong>Demo User:</strong> user@example.com / user123</p>
           </div>
         </div>

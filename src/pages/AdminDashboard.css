@@ -349,6 +349,113 @@
   color: #475569;
 }
 
+/* Drag and Drop Zone */
+.drag-drop-zone {
+  border: 2px dashed #e2e8f0;
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drag-drop-zone:hover, .drag-drop-zone.active {
+  border-color: var(--secondary-color);
+  background: #f0f9ff;
+}
+
+.drag-drop-zone.active {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  color: #64748b;
+}
+
+.upload-placeholder p {
+  font-weight: 600;
+  margin: 0;
+}
+
+.upload-placeholder span {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.preview-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 200px;
+  display: flex;
+  justify-content: center;
+}
+
+.preview-container img {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.change-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.3s;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.preview-container:hover .change-overlay {
+  opacity: 1;
+}
+
+.hidden-input {
+  display: none;
+}
+
+.or-divider {
+  text-align: center;
+  margin: 0.5rem 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #94a3b8;
+  position: relative;
+}
+
+.or-divider::before, .or-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.or-divider::before { left: 0; }
+.or-divider::after { right: 0; }
+
 /* Mobile Specific Optimizations */
 @media (max-width: 768px) {
   .admin-header { flex-direction: column; align-items: flex-start; }
