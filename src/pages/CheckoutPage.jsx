@@ -25,7 +25,7 @@ const CheckoutPage = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post('http://localhost:5000/api/orders', {
+      await axios.post('/api/orders', {
         userId: user?.id,
         cartItems,
         total: cartTotal,

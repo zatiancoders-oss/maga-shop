@@ -12,7 +12,7 @@ const MyOrdersPage = () => {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/admin/orders');
+        const { data } = await axios.get('/api/admin/orders');
         // In a real app, the backend would filter by userId. Here we do it on frontend.
         const userOrders = data.filter(o => o.userId === user?.id);
         setOrders(userOrders);

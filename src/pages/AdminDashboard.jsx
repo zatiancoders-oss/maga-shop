@@ -28,8 +28,8 @@ const AdminDashboard = () => {
     setLoading(true);
     try {
       const [ordersRes, productsRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/admin/orders'),
-        axios.get('http://localhost:5000/api/products')
+        axios.get('/api/admin/orders'),
+        axios.get('/api/products')
       ]);
       setOrders(ordersRes.data);
       setProducts(productsRes.data);
@@ -42,7 +42,7 @@ const AdminDashboard = () => {
   const handleDeleteProduct = async (id) => {
     if (window.confirm('Are you sure you want to delete this product?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/products/${id}`);
+        await axios.delete(`/api/products/${id}`);
         fetchData();
       } catch (err) {
         alert('Failed to delete product');
@@ -53,7 +53,7 @@ const AdminDashboard = () => {
   const handleAddProduct = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/products', {
+      await axios.post('/api/products', {
         ...newProduct,
         price: parseFloat(newProduct.price),
         countInStock: parseInt(newProduct.countInStock),
